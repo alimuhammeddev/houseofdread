@@ -33,7 +33,7 @@ export function BackToTop({ label }: { label: string }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.9 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="group fixed right-5 bottom-5 z-40 flex size-13 items-center justify-center rounded-full border border-plum-900/10 bg-ivory text-plum-900 sm:right-8 sm:bottom-8"
+          className="group fixed right-5 bottom-5 z-40 flex size-13 items-center justify-center rounded-full border border-bone-100/15 bg-ink-950/90 text-bone-50 backdrop-blur-sm sm:right-8 sm:bottom-8"
         >
           <svg viewBox="0 0 52 52" className="absolute inset-0 size-full -rotate-90" aria-hidden>
             <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1" />
@@ -42,7 +42,7 @@ export function BackToTop({ label }: { label: string }) {
               cy="26"
               r="24"
               fill="none"
-              stroke="var(--color-lavender-500)"
+              stroke="var(--color-bronze-300)"
               strokeWidth="1.5"
               style={{ pathLength: scrollYProgress }}
             />

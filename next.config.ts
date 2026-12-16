@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Unsplash's CDN handles resizing (see lib/image-loader.ts).
+    // Photos are pre-sized on disk (see lib/image-loader.ts), so no runtime optimizer is needed.
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
   },

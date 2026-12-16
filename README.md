@@ -1,38 +1,41 @@
-# Broadway Beauty Clinic — concept website
+# House of Needles / House of Dreads
 
-Bilingual (English / Polish) demonstration website for Broadway Beauty Clinic, 37 Broadway, Peterborough.
-Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Motion (Framer Motion) and Lucide icons.
+Website redesign proposal for a body piercing, small tattoo and dreadlock studio on the 2nd floor of Broadway Beauty Clinic, 37 Broadway, Peterborough.
+
+Built with Next.js (App Router, Cache Components), TypeScript, Tailwind CSS v4, Motion and Lucide icons. Every page is prerendered as static HTML.
+
+## Running it
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000 → redirects to /en or /pl
+pnpm dev        # http://localhost:3000
 pnpm build && pnpm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying. Canonical URLs, hreflang, the sitemap and structured data all use it.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying, so canonical URLs, the sitemap and structured data are correct.
 
-## Routes
+## Where things live
 
-`/en` and `/pl` prefix every page: home, `/services`, `/gallery`, `/about`, `/contact`, `/privacy`.
-`proxy.ts` sends bare URLs to the visitor's saved language (`NEXT_LOCALE` cookie, set by the switcher) or to their browser language.
-
-## Updating content
-
-| What | Where |
+| What | File |
 | --- | --- |
-| All wording, both languages | `lib/i18n/dictionaries/en.ts` and `pl.ts`. `pl.ts` is type-checked against `en.ts`, so a missing translation fails the build. |
-| Address, email, Facebook, map coordinates | `lib/site.ts` |
-| Phone, WhatsApp, opening hours | `lib/site.ts`. They are `null` until confirmed and are not shown or put in structured data while `null`. |
-| Photos | `lib/images.ts`. Change a `src` and keep its key. |
-| Seasonal offer | `offers` in the dictionaries. It is currently labelled **Sample offer**. |
-| Team profiles | `components/sections/TeamPlaceholder.tsx` (placeholder cards for now) |
+| Business facts: phone, address, opening hours, social links | `lib/site.ts` |
+| Prices, services, studio standards, FAQs, testimonial | `lib/content.ts` |
+| Photo manifest (sizes and alt text) | `lib/images.ts` |
+| Photographs (large and `sm/` 720px copies) | `public/images/` |
 
-## Demo content: what is not verified
+All content and photographs come from the studio's original website. Prices were transcribed from its price-list graphic. One portfolio photo could not be retrieved, because Wix returns "forbidden" for it.
 
-- **Photography:** illustrative Unsplash stock images. None of it shows the clinic, its work or its clients. The site says so in the gallery and the footer.
-- **Offers:** samples only, clearly labelled. No real discounts are stated.
-- **Reviews:** none are shown. The section invites visitors to follow the clinic and leave a review on Facebook.
-- **Express pedicure:** the exact treatment is still to be confirmed, and the services page says so.
-- **Prices and durations:** not published anywhere. The site says "Contact us for details".
-- **Enquiry form:** validates the input, then opens the visitor's email app with a pre-filled message to the clinic. Nothing is stored. It can later be connected to a booking system or a form backend.
-- **Privacy policy:** a draft for the clinic to review.
+## Proposal notes
+
+Content that needs the owner's confirmation before launch is marked on the page with a dashed **Proposal note** box:
+
+- the daith VNS session,
+- the reworded piercing aftercare and age-policy answers,
+- the dreadlock hair-damage answer,
+- the privacy policy wording.
+
+Once these are reviewed, set `showProposalNotes: false` in `lib/site.ts` to hide every note.
+
+## Appointment enquiries
+
+There is no booking system or mail server. The enquiry form checks the visitor's details and composes a message. The visitor then sends it by WhatsApp or text message, copies it, or calls. Nothing is submitted automatically.

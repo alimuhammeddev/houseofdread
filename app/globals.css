@@ -1,64 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  /* Ivory & cream grounds */
-  --color-ivory: #fbf8f4;
-  --color-cream: #f4eee6;
-  --color-porcelain: #fffdfa;
+  /*
+   * Deep Espresso palette.
+   * "ink" keeps its name across the codebase but is now espresso: 950 is the primary
+   * dark surface (#3B302B) and also the text colour on light surfaces.
+   */
+  --color-ink-950: #3b302b; /* Deep Espresso — primary dark background, text on light */
+  --color-ink-900: #42362f; /* lifted espresso for alternating dark sections */
+  --color-ink-850: #4a3d36; /* cards and panels on espresso */
+  --color-ink-800: #54463f; /* image placeholders */
+  --color-ink-700: #63544c; /* secondary text on light */
+  --color-ink-600: #75655c;
+  --color-espresso-deep: #2f2622; /* footer only: the deepest tone, still warm */
 
-  /* Lavender — primary brand colour */
-  --color-lavender-50: #f7f3fb;
-  --color-lavender-100: #efe8f7;
-  --color-lavender-200: #ded2ee;
-  --color-lavender-300: #c7b5e0;
-  --color-lavender-400: #a992cf;
-  --color-lavender-500: #8c73b8;
-  --color-lavender-600: #6e5898;
-  --color-lavender-700: #574479;
+  /* Ivory & cream — light grounds and text on dark */
+  --color-bone-50: #faf6f0;
+  --color-bone-100: #f3ede5; /* Warm Ivory */
+  --color-bone-200: #e8ded2; /* Soft Cream */
+  --color-bone-300: #d8ccbe;
 
-  /* Blush accents */
-  --color-blush-50: #fcf4f3;
-  --color-blush-100: #f8e9e8;
-  --color-blush-200: #f1d6d6;
-  --color-blush-300: #e5bcbf;
+  /* Stone greys */
+  --color-ash-300: #bdb5ac;
+  --color-ash-400: #a79f96; /* small muted text on espresso (AA) */
+  --color-ash-500: #77716a; /* Stone Grey */
+  --color-ash-600: #5f5953;
 
-  /* Plum — typography & deep sections */
-  --color-plum-950: #1f1322;
-  --color-plum-900: #2b1b2f;
-  --color-plum-800: #3b2741;
-  --color-plum-700: #523a59;
-  --color-plum-600: #6b5272;
-  --color-plum-500: #85708b;
+  /* Bronze — used sparingly for buttons, accents, borders and highlights */
+  --color-bronze-200: #e6d6c5;
+  --color-bronze-300: #c49e7d; /* light bronze: small accent text on espresso & button fills (AA) */
+  --color-bronze-400: #b18a68; /* Muted Bronze — borders, hairlines, hovers */
+  --color-bronze-500: #9c7656;
+  --color-bronze-600: #85634a; /* bronze text on light grounds (AA) */
 
-  /* Champagne — hairline accents */
-  --color-champagne-100: #f3ebdd;
-  --color-champagne-300: #dcc8a6;
-  --color-champagne-500: #b89b6c;
+  /* Earth — complements the dreadlock photography */
+  --color-clay-500: #8a5e45;
+  --color-clay-700: #5f3f2d;
+  --color-umber-900: #46372e; /* earthy espresso variant for dreadlock sections */
+  --color-umber-800: #504036;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-marquee: marquee 48s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-spin-slow: spin 40s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
 }
 
 @theme inline {
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -67,49 +66,67 @@
   }
 
   body {
-    @apply bg-ivory font-sans text-plum-800 antialiased;
+    @apply bg-ink-900 font-sans text-bone-100 antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
-    @apply font-serif text-plum-900;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    @apply font-display;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   p { text-wrap: pretty; }
 
   ::selection {
-    @apply bg-lavender-200 text-plum-900;
+    @apply bg-bronze-300 text-ink-950;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-lavender-500);
+    outline: 2px solid var(--color-bronze-400);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   input[type="date"]::-webkit-calendar-picker-indicator {
-    opacity: 0.55;
+    opacity: 0.6;
     cursor: pointer;
+  }
+  .theme-dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+
+  button, a, [role="button"] {
+    box-shadow: none;
   }
 }
 
 @layer components {
-  .eyebrow {
-    @apply inline-flex items-center gap-3 font-sans text-[0.7rem] font-semibold tracking-[0.32em] text-lavender-600 uppercase;
+  /* Uppercase section label: mono, wide tracking, needle-line prefix. */
+  .label {
+    @apply inline-flex items-center gap-3 font-mono text-[0.7rem] font-medium tracking-[0.28em] uppercase;
   }
-  .eyebrow::before {
+  .label::before {
     content: "";
-    @apply block h-px w-8 bg-current opacity-60;
+    @apply block h-px w-10 bg-current opacity-50;
   }
 
-  .container-lux {
-    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
+  .shell {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Paper-like grain to keep large flat areas from feeling digital. */
+  .display-xl {
+    @apply font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.92] font-semibold;
+  }
+  .display-lg {
+    @apply font-display text-[clamp(2.4rem,5.4vw,4.75rem)] leading-[0.98] font-semibold;
+  }
+  .display-md {
+    @apply font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02] font-semibold;
+  }
+
+  /* Film-grain overlay to give flat dark areas some tooth. */
   .grain {
     position: relative;
     isolation: isolate;
@@ -120,27 +137,36 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.35;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .link-underline {
+  .link-line {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size 0.5s var(--ease-lux);
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
+  .link-line:hover,
+  .link-line:focus-visible {
     background-size: 100% 1px;
   }
 
   .field {
-    @apply w-full rounded-none border-0 border-b border-plum-800/20 bg-transparent px-0 py-3 text-base text-plum-900 transition-colors duration-300 placeholder:text-plum-500/70 focus:border-lavender-500 focus:outline-none;
+    @apply w-full rounded-none border-0 border-b border-bone-100/20 bg-transparent px-0 py-3 text-base text-bone-50 transition-colors duration-300 placeholder:text-ash-400 focus:border-bronze-400 focus:outline-none;
   }
   .field[aria-invalid="true"] {
-    @apply border-rose-700/70;
+    @apply border-red-400/80;
+  }
+  select.field option {
+    @apply bg-ink-850 text-bone-100;
+  }
+
+  /* Outlined display text for decorative numerals. */
+  .text-outline {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px currentColor;
   }
 }
 
@@ -149,21 +175,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@keyframes scrollcue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
-}
-
-/* Flat design: no shadows on any button or button-styled link. */
-@layer base {
-  button,
-  a,
-  [role="button"],
-  input[type="submit"] {
-    box-shadow: none;
-    text-shadow: none;
   }
 }
