@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Unsplash's CDN handles resizing (see lib/image-loader.ts).
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+  },
   turbopack: {
     rules: {
       "*.css": {

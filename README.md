@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Broadway Beauty Clinic — concept website
 
-## Getting Started
-
-First, run the development server:
+Bilingual (English / Polish) demonstration website for Broadway Beauty Clinic, 37 Broadway, Peterborough.
+Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Motion (Framer Motion) and Lucide icons.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000 → redirects to /en or /pl
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying. Canonical URLs, hreflang, the sitemap and structured data all use it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`/en` and `/pl` prefix every page: home, `/services`, `/gallery`, `/about`, `/contact`, `/privacy`.
+`proxy.ts` sends bare URLs to the visitor's saved language (`NEXT_LOCALE` cookie, set by the switcher) or to their browser language.
 
-## Learn More
+## Updating content
 
-To learn more about Next.js, take a look at the following resources:
+| What | Where |
+| --- | --- |
+| All wording, both languages | `lib/i18n/dictionaries/en.ts` and `pl.ts`. `pl.ts` is type-checked against `en.ts`, so a missing translation fails the build. |
+| Address, email, Facebook, map coordinates | `lib/site.ts` |
+| Phone, WhatsApp, opening hours | `lib/site.ts`. They are `null` until confirmed and are not shown or put in structured data while `null`. |
+| Photos | `lib/images.ts`. Change a `src` and keep its key. |
+| Seasonal offer | `offers` in the dictionaries. It is currently labelled **Sample offer**. |
+| Team profiles | `components/sections/TeamPlaceholder.tsx` (placeholder cards for now) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo content: what is not verified
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Photography:** illustrative Unsplash stock images. None of it shows the clinic, its work or its clients. The site says so in the gallery and the footer.
+- **Offers:** samples only, clearly labelled. No real discounts are stated.
+- **Reviews:** none are shown. The section invites visitors to follow the clinic and leave a review on Facebook.
+- **Express pedicure:** the exact treatment is still to be confirmed, and the services page says so.
+- **Prices and durations:** not published anywhere. The site says "Contact us for details".
+- **Enquiry form:** validates the input, then opens the visitor's email app with a pre-filled message to the clinic. Nothing is stored. It can later be connected to a booking system or a form backend.
+- **Privacy policy:** a draft for the clinic to review.

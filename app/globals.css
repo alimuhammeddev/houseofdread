@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Ivory & cream grounds */
+  --color-ivory: #fbf8f4;
+  --color-cream: #f4eee6;
+  --color-porcelain: #fffdfa;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Lavender — primary brand colour */
+  --color-lavender-50: #f7f3fb;
+  --color-lavender-100: #efe8f7;
+  --color-lavender-200: #ded2ee;
+  --color-lavender-300: #c7b5e0;
+  --color-lavender-400: #a992cf;
+  --color-lavender-500: #8c73b8;
+  --color-lavender-600: #6e5898;
+  --color-lavender-700: #574479;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Blush accents */
+  --color-blush-50: #fcf4f3;
+  --color-blush-100: #f8e9e8;
+  --color-blush-200: #f1d6d6;
+  --color-blush-300: #e5bcbf;
+
+  /* Plum — typography & deep sections */
+  --color-plum-950: #1f1322;
+  --color-plum-900: #2b1b2f;
+  --color-plum-800: #3b2741;
+  --color-plum-700: #523a59;
+  --color-plum-600: #6b5272;
+  --color-plum-500: #85708b;
+
+  /* Champagne — hairline accents */
+  --color-champagne-100: #f3ebdd;
+  --color-champagne-300: #dcc8a6;
+  --color-champagne-500: #b89b6c;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    @apply bg-ivory font-sans text-plum-800 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-plum-900;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    @apply bg-lavender-200 text-plum-900;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lavender-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[0.7rem] font-semibold tracking-[0.32em] text-lavender-600 uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-60;
+  }
+
+  .container-lux {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Paper-like grain to keep large flat areas from feeling digital. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-lux);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .field {
+    @apply w-full rounded-none border-0 border-b border-plum-800/20 bg-transparent px-0 py-3 text-base text-plum-900 transition-colors duration-300 placeholder:text-plum-500/70 focus:border-lavender-500 focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-rose-700/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Flat design: no shadows on any button or button-styled link. */
+@layer base {
+  button,
+  a,
+  [role="button"],
+  input[type="submit"] {
+    box-shadow: none;
+    text-shadow: none;
+  }
 }
